@@ -343,6 +343,7 @@ thead th {
 .source-list a,
 .card a {
     color: var(--color-primary);
+    overflow-wrap: anywhere;
 }
 
 /* 11. About Page Styles */
