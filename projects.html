@@ -2,163 +2,687 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!--
-        CCCS 101: Introduction to Computing
-        Lesson      : Web E-Portfolio Development, Quality Assurance, and Project Defense
-        Section     : 2. Information Architecture: Planning the Six-Page Site
-                      3. Curating Artifacts: Selection, Preparation, and the Artifact Card
-                      4. Writing Reflective Narratives
-                      5. Domain Exploration Pages: Applied Fields, Emerging Technology, and Local Needs
-                      7. Accessibility Audit: Testing Against WCAG 2.2
-        File        : components_demo.html
-        Description : One page that combines every HTML example from the e-portfolio
-                      lesson: skip link, six-link navigation, artifact cards with a
-                      figure and pseudocode, a reflection, a domain card, an
-                      accessible table, and a sources list.
-        Note        : Press Tab once after the page loads to see the skip link. The
-                      six navigation links point to the pages of your own
-                      e-portfolio, so they show Not Found here.
-        How to open : double-click the file, or right-click it in VS Code and
-                      choose Open with Live Server.
-    -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Portfolio Components | CCCS 101 Example</title>
+    <title>Projects | Daryl's E-Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<!-- ===== Lesson code starts here ===== -->
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<!-- ===== Lesson code ends here ===== -->
 
 <header class="site-header">
     <div class="logo">
         <a href="index.html">CCCS 101 Portfolio</a>
     </div>
-<!-- ===== Lesson code starts here ===== -->
 <nav class="main-nav" aria-label="Main Navigation">
     <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="domains.html">Domains</a></li>
         <li><a href="reflections.html">Reflections</a></li>
         <li><a href="contact.html">Contact</a></li>
     </ul>
 </nav>
-<!-- ===== Lesson code ends here ===== -->
 </header>
 
-<!-- ===== Lesson code starts here ===== -->
 <main id="main-content" class="container">
-<!-- ===== Lesson code ends here ===== -->
+
     <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
+        <h1>My Projects</h1>
+        <p class="subtitle">
+            A collection of my academic activities, programming
+            exercises, and problem-solving projects.
+        </p>
     </section>
 
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
-        <div class="cards-grid">
-<!-- ===== Lesson code starts here ===== -->
-<article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
-</article>
+    <section id="computational-thinking" class="project-group">
+        <h2>Computational Thinking</h2>
 
-<article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
-END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
+        <div class="cards-grid">
+
+            <article class="card">
+                <h3>Municipal Smart Water Tariff Billing System</h3>
+
+                <p class="artifact-meta">
+                    Laboratory Learning Task 2 |
+                    Algorithm and Flowchart |
+                    Skills: Problem Decomposition, Conditional Logic,
+                    and Arithmetic Operations
+                </p>
+
+                <figure>
+                    <img
+                        src="assets/images/water-tariff-flowchart.png"
+                        alt="Flowchart of the Municipal Smart Water Tariff Billing System"
+                        width="800"
+                        height="1000"
+                    >
+                    <figcaption>
+                        Flowchart for the Smart Water Tariff Billing System.
+                    </figcaption>
+                </figure>
+
+                    <h4>Algorithm / Pseudocode</h4>
+
+                    <pre><code>ALGORITHM smart_tariff_billing_system
+                    BEGIN
+                        SET base_fee &lt;- 120.00
+                        SET sur_charge <- 35.00
+                        SET volumetric_charge &lt;- 0.00
+
+                        PROMPT "Enter the total value of m³ consumed:"
+                        INPUT water_consumption
+
+                        PROMPT "Is the customer a senior citizen (TRUE/FALSE):"
+                        INPUT is_senior
+
+                        IF is_senior == "TRUE" THEN
+                            SET is_senior &lt;- True
+                        ELSE
+                            SET is_senior &lt;- False
+                        ENDIF
+
+                        IF water_consumption &lt; 10 THEN
+                            SET volumetric_charge &lt;- 0.00
+                        ELSE IF water_consumption &lt;= 20 THEN
+                            SET volumetric_charge &lt;- (water_consumption - 10) * 18.50
+                        ELSE IF water_consumption &lt;= 35 THEN
+                            SET volumetric_charge &lt;- (10 * 18.50) + ((water_consumption - 20) * 24.00)
+                        ELSE
+                            SET volumetric_charge &lt;- (10 * 18.50) + (15 * 24.00) + ((water_consumption - 35) * 32.00)
+                        ENDIF
+
+                        IF is_senior == True THEN
+                            SET discount &lt;- (base_fee + volumetric_charge) * 0.05
+                        ELSE
+                            SET discount &lt;- 0.00
+                        ENDIF
+
+                        SET final_bill &lt;- base_fee + volumetric_charge - discount + sur_charge
+
+                        DISPLAY "Subtotal:", base_fee + volumetric_charge
+                        DISPLAY "Discount:", discount
+                        DISPLAY "Surcharge:", sur_charge
+                        DISPLAY "Final Bill:", final_bill
+                    END</code></pre>
+
+
+                
+                    <p><strong>What I did:</strong>
+                        I decomposed the water billing problem into smaller tasks,
+                        identified the variables and their data types, and developed
+                        an algorithm using pseudocode and a flowchart. I also created
+                        trace tables to test the billing process using different
+                        water consumption values and senior citizen conditions.
+                    </p>
+
+                    <p><strong>What I learned:</strong>
+                        I learned how problem decomposition, conditional statements,
+                        and arithmetic operations work together in designing an
+                        algorithm. I also learned the importance of testing different
+                        cases through trace tables to follow how the algorithm
+                        produces the final water bill.
+                    </p>
+                        
+            </article>
+
+
+            <article class="card">
+                <h3>CSPC Academic Standing &amp; Latin Honors Eligibility Checker</h3>
+
+                <p class="artifact-meta">
+                    Laboratory Learning Task 2 |
+                    Algorithm and Flowchart |
+                    Skills: Conditional Logic, Decision-Making,
+                    and Problem Decomposition
+                </p>
+
+                <figure>
+                    <img
+                        src="assets/images/academic-standing-flowchart.png"
+                        alt="Flowchart for determining a student's academic standing and Latin honors eligibility"
+                        width="800"
+                        height="1000"
+                    >
+                    <figcaption>
+                        Flowchart for the CSPC Academic Standing and Latin Honors Eligibility Checker.
+                    </figcaption>
+                </figure>
+
+
+                <h4>Algorithm / Pseudocode</h4>
+
+                <pre><code>ALGORITHM Academic_Standing
+                BEGIN
+
+                    PROMPT "Enter student name: "
+                    INPUT student_name
+
+                    PROMPT "Enter GWA: "
+                    INPUT gwa
+
+                    PROMPT "Enter total credit units: "
+                    INPUT total_units
+
+                    PROMPT "Enter number of failing grades: "
+                    INPUT failing_count
+
+                    PROMPT "Does the student have a disciplinary violation? TRUE/FALSE: "
+                    INPUT has_violation
+
+                    IF gwa &gt; 3.00 OR failing_count &gt; 0 THEN
+
+                        SET academic_standing &lt;- "DISQUALIFIED / NON-GRADUATING"
+                        SET latin_honor &lt;- "NONE"
+
+                    ELSE
+
+                        IF has_violation == True THEN
+
+                            SET academic_standing &lt;- "REGULAR GRADUATION"
+                            SET latin_honor &lt;- "DISQUALIFIED DUE TO VIOLATION"
+
+                        ELSE
+
+                            IF gwa &gt;= 1.00 AND gwa &lt;= 1.20 THEN
+                                SET academic_standing &lt;- "SUMMA CUM LAUDE"
+                                SET latin_honor &lt;- "SUMMA CUM LAUDE"
+
+                            ELSE IF gwa &gt;= 1.21 AND gwa &lt;= 1.45 THEN
+                                SET academic_standing &lt;- "MAGNA CUM LAUDE"
+                                SET latin_honor &lt;- "MAGNA CUM LAUDE"
+
+                            ELSE IF gwa &gt;= 1.46 AND gwa &lt;= 1.75 THEN
+                                SET academic_standing &lt;- "CUM LAUDE"
+                                SET latin_honor &lt;- "CUM LAUDE"
+
+                            ELSE IF gwa &gt;= 1.76 AND gwa &lt;= 2.00 THEN
+                                SET academic_standing &lt;- "ACADEMIC DISTINCTION"
+                                SET latin_honor &lt;- "NONE"
+
+                            ELSE
+                                SET academic_standing &lt;- "REGULAR GRADUATION"
+                                SET latin_honor &lt;- "NONE"
+
+                            ENDIF
+                        ENDIF
+                    ENDIF
+
+                    DISPLAY "Student: ", student_name
+                    DISPLAY "Academic Standing: ", academic_standing
+                    DISPLAY "Latin Honor: ", latin_honor
+
+                END</code></pre>
+
+                <p><strong>What I did:</strong>
+                    I designed an algorithm that processes a graduating
+                    Computer Science student's academic credentials.
+                    I identified the necessary inputs, checked disqualifying
+                    conditions, evaluated disciplinary violations, and
+                    determined the student's academic standing and Latin
+                    honors eligibility.
+                </p>
+
+                <p><strong>What I learned:</strong>
+                    I learned how nested conditional statements can be
+                    used to evaluate multiple academic requirements and
+                    determine the appropriate graduation classification
+                    and Latin honors eligibility.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Bicol River Telemetered Flood Alert &amp; Siren Escalation</h3>
+
+                <p class="artifact-meta">
+                    Laboratory Learning Task 2 |
+                    Algorithm and Flowchart |
+                    Skills: Loops, Conditional Logic, and Data Processing
+                </p>
+
+                <figure>
+                    <img
+                        src="assets/images/flood-alert-flowchart.png"
+                        alt="Flowchart of the Bicol River flood alert and siren escalation system"
+                        width="800"
+                        height="1000"
+                    >
+                    <figcaption>
+                        Flowchart for the Bicol River Telemetered Flood Alert and Siren Escalation.
+                    </figcaption>
+                </figure>
+
+
+                    <h4>Algorithm / Pseudocode</h4>
+
+                    <pre><code>ALGORITHM FloodAlert_and_SirenEscalation
+                    BEGIN
+                        SET total_cycles &lt;- 12
+                        SET total_level &lt;- 0.0
+                        SET peak_level &lt;- 0.0
+                        SET critical_hours &lt;- 0
+                        SET previous_level &lt;- 0.0
+
+                        FOR t &lt;- 1 TO total_cycles DO
+
+                            PROMPT "Enter water level for hour ", t, " in meters:"
+                            INPUT H
+
+                            SET total_level &lt;- total_level + H
+
+                            IF H &gt; peak_level THEN
+                                SET peak_level &lt;- H
+                            ENDIF
+
+                            IF t == 1 THEN
+                                SET rise_rate &lt;- 0.0
+                            ELSE
+                                SET rise_rate &lt;- H - previous_level
+                            ENDIF
+
+                            IF H &lt; 3.0 THEN
+                                OUTPUT "STATUS: NORMAL (Green Light)"
+
+                            ELSE IF H &lt; 5.0 THEN
+                                OUTPUT "STATUS: ALERT (Yellow Light)"
+                                OUTPUT "HOURLY RISE RATE: ", rise_rate, " m/hr"
+
+                            ELSE IF H &lt; 7.0 THEN
+                                OUTPUT "STATUS: PRE-EVACUATION (Orange Light)"
+                                OUTPUT "SOUND THE PULSED ALARM"
+
+                            ELSE
+                                OUTPUT "STATUS: CRITICAL EVACUATION (Red Light)"
+                                OUTPUT "ACTIVATE CONTINUOUS SIREN"
+                                OUTPUT "SEND SMS EMERGENCY BROADCAST"
+
+                                SET critical_hours &lt;- critical_hours + 1
+                            ENDIF
+
+                            SET previous_level &lt;- H
+
+                        ENDFOR
+
+                        SET average_level &lt;- total_level / total_cycles
+
+                        OUTPUT "Peak Water Level: ", peak_level, " meters"
+                        OUTPUT "Average Water Level: ", average_level, " meters"
+                        OUTPUT "Total Critical Hours: ", critical_hours
+
+                    END</code></pre>
+
+
+                <p><strong>What I did:</strong>
+                    I designed an algorithm for a flood monitoring station
+                    that records water levels over 12 sensor cycles.
+                    I used conditions to classify flood statuses, tracked
+                    the peak water level and hourly rise rate, and determined
+                    when warnings, alarms, and emergency broadcasts should
+                    be activated.
+                </p>
+
+                <p><strong>What I learned:</strong>
+                    I learned how loops and conditional statements can
+                    process repeated sensor readings and respond to changing
+                    water levels. I also learned how algorithms can help
+                    monitor environmental conditions and support early
+                    flood warnings.
+                </p>
+            </article>
+
+
+
         </div>
     </section>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
-<!-- ===== Lesson code starts here ===== -->
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
-    </section>
+    <section id="systems-cli" class="project-group">
+        <h2>Systems Architecture &amp; Command Line</h2>
 
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
         <div class="cards-grid">
-<!-- ===== Lesson code starts here ===== -->
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
-<!-- ===== Lesson code ends here ===== -->
+
+            <article class="card">
+                <h3>8-Bit Two's Complement &amp; ALU Flag Verifier</h3>
+
+                <p class="artifact-meta">
+                    Weeks 5–6 Systems Lab |
+                    Python Script &amp; Binary Trace |
+                    Skills: Binary &amp; Hex Representation, Two's Complement,
+                    and Bitwise Operations
+                </p>
+
+                <h4>Python Verification Code</h4>
+
+                <pre><code>def format_8bit(val: int) -&gt; tuple[str, str]:
+    masked = val &amp; 0xFF
+    bits = f"{masked:08b}"
+    return f"{bits[:4]} {bits[4:]}", f"0x{masked:02X}"
+
+def alu_add_8bit(a: int, b: int) -&gt; str:
+    raw_sum = (a + b) &amp; 0xFF
+    sign_a = (a &gt;&gt; 7) &amp; 1
+    sign_b = (b &gt;&gt; 7) &amp; 1
+    sign_r = (raw_sum &gt;&gt; 7) &amp; 1
+
+    signed_val = raw_sum - 256 if sign_r == 1 else raw_sum
+    z_flag = int(raw_sum == 0)
+    s_flag = sign_r
+    v_flag = int((sign_a == sign_b) and (sign_r != sign_a))
+
+    bits, hex_val = format_8bit(raw_sum)
+    return (
+        f"{a:&gt;4} + {b:&gt;4} = {signed_val:&gt;4} | "
+        f"{bits} ({hex_val}) | Z={z_flag} S={s_flag} V={v_flag}"
+    )
+
+def ascii_bit5_toggle(ch: str) -&gt; str:
+    toggled = ord(ch) ^ 0x20
+    return f"'{ch}' (0x{ord(ch):02X}) ^ 0x20 -&gt; '{chr(toggled)}' (0x{toggled:02X})"
+
+# Verified outputs:
+#   74 +  -29 =   45 | 0010 1101 (0x2D) | Z=0 S=0 V=0
+#   74 +   65 = -117 | 1000 1011 (0x8B) | Z=0 S=1 V=1
+#  -18 +   18 =    0 | 0000 0000 (0x00) | Z=1 S=0 V=0
+# 'M' (0x4D) ^ 0x20 -&gt; 'm' (0x6D)</code></pre>
+
+                <p><strong>What I did:</strong>
+                    I traced 8-bit binary conversions, nibble-to-hex groupings,
+                    Two's Complement signed values, and an ASCII Bit-5 case
+                    shift by hand, then wrote a Python script using bitwise
+                    masking and shifts to verify each result alongside the
+                    ALU status flags (Zero, Sign, and Overflow).
+                </p>
+
+                <p><strong>What I learned:</strong>
+                    I learned how the CPU performs subtraction using addition
+                    with Two's Complement (such as 74 + (-29) = 45) and why
+                    adding two positive 8-bit values that exceed +127 (74 + 65)
+                    flips the most significant bit to 1 and sets the Overflow
+                    flag (V=1). I also learned how toggling Bit 5 with 0x20
+                    switches uppercase and lowercase ASCII letters.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>CLI Log Pipeline &amp; File Attributes Drill</h3>
+
+                <p class="artifact-meta">
+                    Weeks 5–6 CLI Lab |
+                    Windows Command Prompt (CMD) |
+                    Skills: Path Navigation, Redirection, CLI Pipelines,
+                    and File Attributes
+                </p>
+
+                <figure>
+                    <img
+                        src="assets/images/cli-pipeline-drill.png"
+                        alt="Windows Command Prompt session showing mkdir directory creation, echo redirection into system.log, findstr and sort pipelines, find line count, and attrib read-only output"
+                        width="1040"
+                        height="640"
+                    >
+                    <figcaption>
+                        Command Prompt drill building a log workspace, filtering error entries with a pipeline, and inspecting read-only file attributes.
+                    </figcaption>
+                </figure>
+
+                <p><strong>What I did:</strong>
+                    I used Windows Command Prompt (CMD) to create nested
+                    directories with relative paths, wrote and appended sample
+                    log entries into <code>logs\system.log</code> using
+                    <code>&gt;</code> and <code>&gt;&gt;</code>, chained
+                    <code>findstr</code>, <code>sort</code>, and
+                    <code>find /c</code> using the pipe operator, and set a
+                    read-only attribute with <code>attrib +R</code>.
+                </p>
+
+                <p><strong>What I learned:</strong>
+                    I learned how redirection separates overwriting
+                    (<code>&gt;</code>) from appending (<code>&gt;&gt;</code>)
+                    and how the pipe operator (<code>|</code>) passes standard
+                    output directly into the next command's standard input
+                    without temporary files. I also learned how Windows manages
+                    permissions via file attributes (<code>A</code>, <code>R</code>)
+                    compared to Unix-style octal modes.
+                </p>
+            </article>
+
         </div>
-<!-- ===== Lesson code starts here ===== -->
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-<!-- ===== Lesson code ends here ===== -->
     </section>
 
-<!-- ===== Lesson code starts here ===== -->
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
-<!-- ===== Lesson code ends here ===== -->
+    <section id="networking-security" class="project-group">
+        <h2>Networks &amp; Cybersecurity</h2>
+
+        <div class="cards-grid">
+
+            <article class="card">
+                <h3>DNS Resolution &amp; Packet Route Diagnostic</h3>
+
+                <p class="artifact-meta">
+                    Weeks 7–8 Networking Lab |
+                    Command Prompt (nslookup &amp; tracert) |
+                    Skills: DNS Resolution, TCP/IP Routing, and Latency Analysis
+                </p>
+
+                <figure>
+                    <img
+                        src="assets/images/dns-tracert-diagnostic.png"
+                        alt="Windows Command Prompt showing nslookup resolving cspc.edu.ph through dns.google 8.8.8.8 and a six-hop tracert route from 192.168.1.1 to 203.0.113.45"
+                        width="1040"
+                        height="640"
+                    >
+                    <figcaption>
+                        DNS A-record lookup and six-hop ICMP route trace illustrating how packets travel from the local gateway across regional routers to the destination web host.
+                    </figcaption>
+                </figure>
+
+                <p><strong>What I did:</strong>
+                    I ran <code>nslookup</code> against a public DNS resolver to
+                    translate the college domain name into its IPv4 A record, then
+                    executed <code>tracert -d -h 6</code> to measure round-trip
+                    latency across each router hop between the local gateway and
+                    the destination edge without revealing private network identifiers.
+                </p>
+
+                <p><strong>What I learned:</strong>
+                    I learned how domain name resolution happens before a TCP
+                    connection can open, and how increasing Time-To-Live (TTL)
+                    values in <code>tracert</code> exposes each intermediate
+                    Layer 3 router and where network latency accumulates along
+                    the path.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Home Wi-Fi Security Audit &amp; CIA Triad Hardening</h3>
+
+                <p class="artifact-meta">
+                    Weeks 7–8 Cybersecurity Lab |
+                    Network Hardening Checklist |
+                    Skills: CIA Triad, Defense-in-Depth, and Threat Mitigation
+                </p>
+
+                <h4>Security Audit &amp; Hardening Matrix</h4>
+
+                <pre><code>[CIA TRIAD]      [BASELINE RISK]                [HARDENING CONTROL APPLIED]
+--------------------------------------------------------------------------------
+Confidentiality  Legacy WPA/WPA2-TKIP &amp; WPS     Switched to WPA2-AES / WPA3,
+                 PIN enabled on router          disabled WPS PIN authentication
+
+Confidentiality  Default router admin login     Set unique 16-char admin
+                 over unencrypted HTTP          passphrase &amp; enabled HTTPS admin
+
+Integrity        Outdated router firmware       Verified checksum &amp; updated to
+                 with known CVE exposure        latest vendor security firmware
+
+Availability     IoT devices sharing primary    Created isolated Guest SSID with
+                 LAN with study laptops         client isolation &amp; DNS filter</code></pre>
+
+                <p><strong>What I did:</strong>
+                    I audited a typical home wireless router setup against the
+                    CIA Triad (Confidentiality, Integrity, Availability) and
+                    defense-in-depth principles, documenting four baseline
+                    vulnerabilities and mapping each one to a concrete router
+                    configuration fix.
+                </p>
+
+                <p><strong>What I learned:</strong>
+                    I learned that strong Wi-Fi security requires layered
+                    controls rather than a single password—disabling WPS,
+                    patching firmware, and isolating untrusted IoT devices on a
+                    separate subnet prevent lateral movement if one device is
+                    compromised.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="web-development" class="project-group">
+        <h2>Web Development (Lab Exercise 4)</h2>
+
+        <div class="cards-grid">
+
+            <article class="card">
+                <h3>Multi-Page Semantic Website &amp; Responsive Flexbox Layout</h3>
+
+                <p class="artifact-meta">
+                    Hands-on Laboratory Exercise 4 (Weeks 11–13) |
+                    Semantic HTML5 &amp; External CSS3 |
+                    Skills: Semantic Landmarks, Flexbox Layout, and Responsive Media Queries
+                </p>
+
+                <figure>
+                    <img
+                        src="assets/images/lab4-semantic-architecture.png"
+                        alt="Diagram comparing desktop 1280 px row Flexbox layout and stacked mobile 768 px column layout across skip link, header, navigation, main hero and cards, and footer"
+                        width="1040"
+                        height="640"
+                    >
+                    <figcaption>
+                        Architectural blueprint from Lab Exercise 4 showing how one external stylesheet adapts navigation and card grids between desktop and mobile viewports.
+                    </figcaption>
+                </figure>
+
+                <h4>Core Flexbox &amp; Responsive CSS Rules</h4>
+
+                <pre><code>*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card {
+    flex: 1 1 calc(33.333% - 1.5rem);
+    min-width: 0; /* lets pre/code blocks scroll instead of stretching cards */
+}
+
+@media (max-width: 768px) {
+    .site-header { flex-direction: column; gap: 1rem; }
+    .nav-links   { flex-wrap: wrap; justify-content: center; }
+    .card        { flex: 1 1 100%; }
+}</code></pre>
+
+                <p><strong>What I did:</strong>
+                    I completed Hands-on Laboratory Exercise 4 by scaffolding
+                    a Git-tracked multi-page directory, replacing generic
+                    <code>&lt;div&gt;</code> wrappers with semantic HTML5
+                    landmarks (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
+                    <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>,
+                    <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>),
+                    and linking one external stylesheet (<code>css/style.css</code>)
+                    that uses Flexbox and a <code>768px</code> media query.
+                </p>
+
+                <p><strong>What I learned:</strong>
+                    I learned how separating HTML structure from CSS presentation
+                    lets one stylesheet control every page consistently, and
+                    why adding <code>min-width: 0</code> to flex/grid cards
+                    stops long code blocks from pushing mobile screens into
+                    horizontal scrolling.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="emerging-tech-ethics" class="project-group">
+        <h2>Emerging Technology &amp; Ethics (Lab Exercise 5)</h2>
+
+        <div class="cards-grid">
+
+            <article class="card">
+                <h3>Autonomous Agricultural Drone Surveillance: Ethics &amp; RA 10173 Audit</h3>
+
+                <p class="artifact-meta">
+                    Hands-on Laboratory Exercise 5 (Weeks 14–15) |
+                    Emerging Tech &amp; Ethics Case Study |
+                    Skills: Stakeholder Impact Mapping, ACM Code of Ethics, and RA 10173 Compliance
+                </p>
+
+                <figure>
+                    <img
+                        src="assets/images/lab5-drone-ethics-audit.png"
+                        alt="Four-phase audit diagram covering stakeholder impact mapping, ACM Code violations 1.2, 1.3, and 1.6, RA 10173 transparency and proportionality breaches, and three engineering fixes"
+                        width="1040"
+                        height="640"
+                    >
+                    <figcaption>
+                        Four-phase ethics and legal compliance analysis of the Camarines Sur agricultural drone case, pairing statutory findings with concrete technical safeguards.
+                    </figcaption>
+                </figure>
+
+                <h4>Engineering Remediation Specification</h4>
+
+                <pre><code>PHASE 1 (Stakeholders):
+  Primary: Agri-tech firm, farm owners, dev team
+  Vulnerable: Adjacent barangay households filmed without notice or consent
+
+PHASE 2 (ACM Code of Ethics):
+  - 1.2 Avoid Harm: Unencrypted residential footage risks data leaks &amp; abuse
+  - 1.6 Respect Privacy: Unauthorized biometric facial-recognition training
+  - 1.3 Be Honest: Concealing surveillance under "crop monitoring"
+
+PHASE 3 (RA 10173 - Data Privacy Act of 2012):
+  - Transparency: No prior notice of capture, purpose, or cloud retention
+  - Legitimate Purpose: Worker facial recognition exceeds crop irrigation scope
+  - Proportionality: HD residential video is excessive for rice field telemetry
+
+PHASE 4 (Engineering Fixes):
+  1. GPS Geofencing       -&gt; Restrict flight paths &amp; recording to crop parcels
+  2. Edge Auto-Redaction  -&gt; Blur faces, homes, &amp; plates on-drone pre-upload
+  3. Barangay Governance  -&gt; Publish flight schedules &amp; open NPC grievance desk</code></pre>
+
+                <p><strong>What I did:</strong>
+                    I executed the four-phase analysis for Hands-on Laboratory
+                    Exercise 5 on the Autonomous Agricultural Drone Surveillance
+                    System case in Camarines Sur—mapping affected stakeholders,
+                    evaluating violations of the ACM Code of Ethics and Philippine
+                    RA 10173, and specifying three technical and governance fixes.
+                </p>
+
+                <p><strong>What I learned:</strong>
+                    I learned that technical efficiency—like optimizing drone
+                    flight paths to save irrigation costs—never justifies
+                    collecting unconsented personal or biometric data, and that
+                    privacy principles such as Proportionality can be enforced
+                    directly in code through geofencing and on-device edge
+                    redaction.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
 </main>
 
+
 <footer class="site-footer">
-    <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
+    <p>&copy; 2026 Marc Daryl Abinal | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
     <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
 </footer>
 </body>
