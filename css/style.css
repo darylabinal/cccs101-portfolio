@@ -259,7 +259,8 @@ img {
     font-weight: 600;
 }
 
-.skip-link:focus {
+.skip-link:focus,
+.skip-link:focus-visible {
     top: 1rem;
 }
 
@@ -643,4 +644,11 @@ a {
         width: 160px;
         height: 160px;
     }
+}
+
+
+#applied-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
 }
