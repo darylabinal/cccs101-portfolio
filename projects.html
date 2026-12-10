@@ -67,7 +67,7 @@
                     <pre><code>ALGORITHM smart_tariff_billing_system
                     BEGIN
                         SET base_fee &lt;- 120.00
-                        SET sur_charge <- 35.00
+                        SET sur_charge &lt;- 35.00
                         SET volumetric_charge &lt;- 0.00
 
                         PROMPT "Enter the total value of m³ consumed:"
@@ -300,7 +300,7 @@
                             ENDIF
 
                             SET previous_level &lt;- H
-                            SET rise_rate <- 0.0
+                            
 
                         ENDFOR
 
