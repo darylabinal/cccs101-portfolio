@@ -340,6 +340,7 @@ thead th {
     color: var(--color-text);
 }
 
+/* Wrap long email and GitHub URLs at 320 px (B02 peer-review follow-up) */
 .source-list a,
 .card a {
     color: var(--color-primary);
