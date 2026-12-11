@@ -227,6 +227,10 @@ textarea:focus-visible,
     justify-content: flex-start;
 }
 
+.project-group > .card + .card {
+    margin-top: 1.5rem;
+}
+
 /* 8. Artifact Meta, Figures, and Code Blocks */
 .artifact-meta,
 .card .artifact-meta {
@@ -392,6 +396,10 @@ thead th {
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     padding: 1.5rem;
+}
+
+.quick-facts {
+    border-left: 4px solid var(--color-primary);
 }
 
 .personal-info dl {
