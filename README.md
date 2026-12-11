@@ -2,8 +2,9 @@
 
 **Student:** Marc Daryl Abinal
 **Section:** BSCS 1A
-**GitHub repository:** https://github.com/darylabinal/cccs101-portfolio
-**Live site:** https://darylabinal.github.io/cccs101-portfolio/
+**GitHub repository:** <https://github.com/darylabinal/cccs101-portfolio>
+
+**Live site:** <https://darylabinal.github.io/cccs101-portfolio/>
 
 ## Pages
 
